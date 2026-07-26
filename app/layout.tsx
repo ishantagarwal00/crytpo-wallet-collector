@@ -1,8 +1,6 @@
-"use client";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Provider } from "react-redux";
-import { store } from "../store";
-import { Analytics } from "@vercel/analytics/next";
+import Providers from "./providers";
+import type { Metadata } from "next";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,20 +13,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const metadata: Metadata = {
+  title: "Crypto Wallet Manager",
+  description: "Create and securely store encrypted cryptocurrency wallets",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors`}
       >
-        <Provider store={store}>
-          {children}
-          <Analytics />
-        </Provider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
