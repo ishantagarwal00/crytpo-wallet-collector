@@ -6,8 +6,8 @@ import { loadWallets } from "../utils/storage";
 import { EncryptedWallet, Balance } from "../types/wallet";
 
 const getProviders = () => ({
-  eth: new JsonRpcProvider("https://eth.llamarpc.com"),
-  bnb: new JsonRpcProvider("https://binance.llamarpc.com"),
+  eth: new JsonRpcProvider("https://ethereum-rpc.publicnode.com"),
+  bnb: new JsonRpcProvider("https://bsc-rpc.publicnode.com"),
 });
 
 export interface WalletState {
